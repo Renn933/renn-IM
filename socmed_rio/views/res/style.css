@@ -1,0 +1,182 @@
+
+body{
+background-color: #A4AC17;
+font-family: sans-serif;
+min-height: 100vh;
+}
+.registration_form{
+    background-color: #eadab7;
+    width: 25%;
+    margin: 1em auto;
+    padding: 2em;
+    border-radius: 5px;
+    box-shadow: 1px 1px 5px 1px;
+    
+    
+}
+input{
+    width: 95%;
+    margin: .5em auto;
+    margin-top: .5em;
+    padding: .5em .2em;
+    border-radius: 6px;
+    border: .1em solid black;
+}
+label{
+    color: #1C1816;
+    font-size: .8em;
+}
+input[type='submit']{
+    width: 98.5%;
+    background-color: #C39871;
+   color: #eeeeff;    
+   border: none;
+   padding: .7em;
+}
+input[type='submit']:hover{
+    background-color: #502c18;
+}
+.navbar{
+    background-color:#285657;
+    margin: 0px;
+    box-shadow: 1px 2px 5px 1px;
+    top: 0px;
+    padding: 15px;
+}
+.right-list{
+    text-align: right;
+    display: inline-block;
+    margin: 0px;
+}
+.right-list a li{
+    list-style-type: none;
+    display: inline-block;
+    padding: 1em;
+    color: azure;
+}
+.right-list li:hover{
+    background-color: #A4AC17;
+}
+a{
+    text-decoration: none;
+    color: #f3f3f3;
+}
+.alert{
+    color: red;
+    text-align: center;
+    font-size: .9em;
+    font-weight: bold;
+}
+.banner h2 {
+    color: white;
+    font-size: 27px;
+} 
+.banner {
+    text-align: center;
+}
+.registration_form h1{
+    text-align: center;
+}
+.login-title{
+    padding: .5em;
+    border-bottom: 1.8px solid black;
+}
+.left-list{
+    text-align: left;
+    display: inline-block;
+    margin: 0px;
+    width: 80%;
+}
+.left-list li{
+    list-style-type: none;
+    display: inline-block;
+    padding: 1em;
+    font-size: 17px;
+}
+.left-list li:hover{
+    background-color: #A4AC17;
+}
+.logo {
+    background-image: url('logos.png');
+    background-size: contain;
+    background-position: center;    
+    background-repeat: no-repeat;
+    margin: 0px;
+    width: 1em;
+    height: 98%;
+    
+}
+.container{
+    background-color: #eadab7;
+    width: 80%;
+    min-height: 40vh;
+    margin: auto;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 20px;
+    box-shadow: 1px 1px 5px 0px white;
+}
+
+.banner{
+    background-image: url('skwee.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    position: relative;
+    height: 20vh;
+    width: 100%;
+    color: beige;
+    text-align: left;
+}
+
+.profile_pic{
+    position: relative;
+    z-index: 200;
+    width: 20vh;
+    height: 20vh;
+    background-color: white;
+    border-radius: 100px;
+    left: 10vh;
+    top: 5vh; 
+    box-shadow: 1px 1px 5px 0px #81dbdb;
+}
+
+.container h2{
+    margin: 0px 0px;
+    position: relative;
+    top: 15vh;
+    left: 32vh;
+    font-size: 2em;
+}
+
+.post-container{
+    width: 75%;
+    margin: auto;
+    margin-top: 8vh;
+    padding: 5vh;
+}
+
+
+#post_area{
+    width: 100%;
+    resize: none;
+    border-radius: 15px;
+    box-sizing: border-box;
+    padding: 15px 15px;
+    height: 5em;
+}
+.account-post{
+    border:.1em solid;
+    border-color: #285657;
+    margin: .5em;
+    padding: 1em;
+}
+.account-name{
+    font-weight: bold;
+    
+}
+
+
+
+
+
