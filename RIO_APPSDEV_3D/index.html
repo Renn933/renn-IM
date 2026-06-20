@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A modern, production-ready to-do list application">
+  <title>Todo List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="header-content">
+        <h1 class="app-title">Todo List</h1>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span class="icon-light">☀️</span>
+          <span class="icon-dark">🌙</span>
+        </button>
+      </div>
+      <p class="app-subtitle" id="taskCounter">0 of 0 tasks completed</p>
+    </header>
+
+    <main class="app-main">
+      <!-- Add Task Form -->
+      <section class="add-task-section" aria-label="Add new task">
+        <form class="task-form" id="taskForm" novalidate>
+          <div class="form-row">
+            <input
+              type="text"
+              id="taskInput"
+              class="form-input"
+              placeholder="What needs to be done?"
+              aria-label="Task title"
+              required
+              maxlength="200"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-primary" id="addBtn">Add</button>
+          </div>
+          <div class="form-row form-extras">
+            <div class="form-group">
+              <label for="categorySelect" class="sr-only">Category</label>
+              <select id="categorySelect" class="form-select" aria-label="Category">
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Health">Health</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="prioritySelect" class="sr-only">Priority</label>
+              <select id="prioritySelect" class="form-select" aria-label="Priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dueDateInput" class="sr-only">Due date</label>
+              <input type="date" id="dueDateInput" class="form-date" aria-label="Due date">
+            </div>
+          </div>
+          <p class="form-error" id="formError" role="alert">Task title cannot be empty</p>
+        </form>
+      </section>
+
+      <!-- Controls: Search, Filter, Sort -->
+      <section class="controls-section" aria-label="Search and filter controls">
+        <div class="controls-row">
+          <div class="search-wrapper">
+            <input
+              type="search"
+              id="searchInput"
+              class="form-input search-input"
+              placeholder="Search tasks..."
+              aria-label="Search tasks"
+              autocomplete="off"
+            >
+          </div>
+          <div class="sort-wrapper">
+            <label for="sortSelect" class="sr-only">Sort by</label>
+            <select id="sortSelect" class="form-select" aria-label="Sort by">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="priority">Priority</option>
+              <option value="alphabetical">A-Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="controls-row filter-row">
+          <div class="filter-group" role="tablist" aria-label="Filter by status">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+            <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+          </div>
+          <div class="filter-group" role="tablist" aria-label="Filter by category">
+            <button class="filter-btn cat-btn active" data-category="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn cat-btn" data-category="Work" role="tab" aria-selected="false">Work</button>
+            <button class="filter-btn cat-btn" data-category="Personal" role="tab" aria-selected="false">Personal</button>
+            <button class="filter-btn cat-btn" data-category="Shopping" role="tab" aria-selected="false">Shopping</button>
+            <button class="filter-btn cat-btn" data-category="Health" role="tab" aria-selected="false">Health</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Task List -->
+      <section class="task-list-section" aria-label="Task list">
+        <div class="task-list-header">
+          <button class="btn btn-danger btn-sm" id="clearCompletedBtn" aria-label="Clear all completed tasks">Clear Completed</button>
+        </div>
+        <ul class="task-list" id="taskList" role="list">
+          <!-- Tasks rendered by JavaScript -->
+        </ul>
+        <div class="empty-state" id="emptyState" aria-label="No tasks">
+          <div class="empty-icon">📋</div>
+          <h2 class="empty-title">No tasks yet</h2>
+          <p class="empty-text">Add a task above to get started!</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>&copy; 2026 Todo App</p>
+    </footer>
+  </div>
+
+  <!-- Edit Modal -->
+  <dialog class="modal" id="editModal" aria-labelledby="editModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="editModalTitle" class="modal-title">Edit Task</h2>
+        <button class="modal-close" id="editModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <form class="modal-form" id="editForm">
+        <div class="form-group">
+          <label for="editTitleInput">Title</label>
+          <input type="text" id="editTitleInput" class="form-input" required maxlength="200">
+        </div>
+        <div class="form-group">
+          <label for="editCategorySelect">Category</label>
+          <select id="editCategorySelect" class="form-select">
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="Shopping">Shopping</option>
+            <option value="Health">Health</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editPrioritySelect">Priority</label>
+          <select id="editPrioritySelect" class="form-select">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editDueDateInput">Due Date</label>
+          <input type="date" id="editDueDateInput" class="form-date">
+        </div>
+        <p class="form-error" id="editFormError" role="alert">Title cannot be empty</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="editCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Confirm Delete Dialog -->
+  <dialog class="modal modal-sm" id="confirmModal" aria-labelledby="confirmModalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="confirmModalTitle" class="modal-title">Confirm Delete</h2>
+        <button class="modal-close" id="confirmModalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage">Are you sure you want to delete this task?</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
